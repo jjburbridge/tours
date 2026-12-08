@@ -1,6 +1,6 @@
 # Building with the Sanity App SDK
 
-This guide explains the Sanity App SDK through the translation export app in this folder. It walks through the five things the app does:
+This guide explains the Sanity App SDK through the translation export app in [`tms/`](../tms). It walks through the five things the app does:
 
 1. Fetch a list of documents.
 2. Filter and search that list.
@@ -8,7 +8,7 @@ This guide explains the Sanity App SDK through the translation export app in thi
 4. Select documents with checkboxes, including "select all" options.
 5. Trigger an export that turns the selection into files.
 
-Every example is taken from the code in `src/`, so you can open the file next to each section and see it running.
+Every example is taken from the code in `tms/src/`, so you can open the file next to each section and see it running. File paths in this guide are relative to `tms/` unless they start with `studio/`.
 
 ## How long it takes
 
