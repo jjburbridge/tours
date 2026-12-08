@@ -1,0 +1,15 @@
+# Each project also has its own .gitignore; these cover the whole repository.
+
+# Dependencies and build output
+node_modules/
+dist/
+.sanity/
+*.tsbuildinfo
+
+# Local environment files with real IDs; .env.example files are committed
+.env
+*.local
+
+# Logs and OS files
+*.log
+.DS_Store
