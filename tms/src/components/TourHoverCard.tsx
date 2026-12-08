@@ -1,14 +1,8 @@
 import {useDocumentProjection} from '@sanity/sdk-react'
 import type {TourHandle} from '../handles'
 import {Badge, Flex, Spinner, Stack, Text} from '@sanity/ui'
-import {
-  COGNITIVE_LEVELS,
-  PERSPECTIVE,
-  SOURCE_LANGUAGE,
-  TARGET_LANGUAGES,
-  TOUR_TYPES,
-  titleFor,
-} from '../config'
+import {PERSPECTIVE, SOURCE_LANGUAGE, TARGET_LANGUAGES} from '../config'
+import {formatValue} from '../facets'
 import {TOUR_DETAIL_PROJECTION} from '../queries'
 
 const LANGUAGES = [SOURCE_LANGUAGE, ...TARGET_LANGUAGES]
@@ -64,9 +58,9 @@ export function TourHoverCard({handle}: TourHoverCardProps) {
       </Stack>
 
       <Flex gap={1} wrap="wrap">
-        <Badge fontSize={0}>{titleFor(TOUR_TYPES, data?.tourType)}</Badge>
+        <Badge fontSize={0}>{formatValue(data?.tourType)}</Badge>
         <Badge fontSize={0} tone="primary">
-          {titleFor(COGNITIVE_LEVELS, data?.cognitiveLevel)}
+          {formatValue(data?.cognitiveLevel)}
         </Badge>
       </Flex>
 

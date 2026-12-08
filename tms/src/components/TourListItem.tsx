@@ -3,7 +3,8 @@ import type {TourHandle} from '../handles'
 import {Badge, Card, Checkbox, Flex, Stack, Text} from '@sanity/ui'
 import {Tooltip} from '@sanity/ui/tooltip'
 import {Suspense, useRef, useState} from 'react'
-import {COGNITIVE_LEVELS, PERSPECTIVE, TOUR_TYPES, titleFor} from '../config'
+import {PERSPECTIVE} from '../config'
+import {formatValue} from '../facets'
 import {TOUR_ROW_PROJECTION} from '../queries'
 import {TourHoverCard, TourHoverCardFallback} from './TourHoverCard'
 
@@ -65,9 +66,9 @@ export function TourListItem({handle, chosen, onToggle}: TourListItemProps) {
                 {data?.procedureName ?? 'No procedure'}
               </Text>
               <Flex gap={1} wrap="wrap">
-                <Badge fontSize={0}>{titleFor(TOUR_TYPES, data?.tourType)}</Badge>
+                <Badge fontSize={0}>{formatValue(data?.tourType)}</Badge>
                 <Badge fontSize={0} tone="primary">
-                  {titleFor(COGNITIVE_LEVELS, data?.cognitiveLevel)}
+                  {formatValue(data?.cognitiveLevel)}
                 </Badge>
               </Flex>
             </Stack>

@@ -8,6 +8,11 @@ export const TOUR_FILTER = `
   && ($procedure == "" || procedure[0]->name match text::query($procedure))
 `
 
+export const TOUR_FILTER_VALUES_QUERY = defineQuery(`{
+  "tourTypes": *[_type == "tourDoc" && language == $sourceLanguage].tourType,
+  "cognitiveLevels": *[_type == "tourDoc" && language == $sourceLanguage].cognitiveLevel
+}`)
+
 export const TOUR_ROW_PROJECTION = defineProjection(
   'tourDoc',
   `{

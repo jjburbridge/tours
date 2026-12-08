@@ -430,6 +430,14 @@ export type AllSanitySchemaTypes =
   | Geopoint;
 
 // Source: src/queries.ts
+// Variable: TOUR_FILTER_VALUES_QUERY
+// Query: {  "tourTypes": *[_type == "tourDoc" && language == $sourceLanguage].tourType,  "cognitiveLevels": *[_type == "tourDoc" && language == $sourceLanguage].cognitiveLevel}
+export type TOUR_FILTER_VALUES_QUERY_RESULT = {
+  tourTypes: Array<"dayOfProcedure" | "preProcedure" | "recovery" | null>;
+  cognitiveLevels: Array<"easyRead" | "simplified" | "standard" | null>;
+};
+
+// Source: src/queries.ts
 // Variable: EXPORT_DOCUMENTS_QUERY
 // Query: *[_id in $ids]{    _id,    _type,    _rev,    name,    title,    description,    content  }
 export type EXPORT_DOCUMENTS_QUERY_RESULT = Array<
@@ -571,6 +579,7 @@ declare global {
   }
   interface SanityQueriesByResource {
     "zoi8jqly.production": {
+      '{\n  "tourTypes": *[_type == "tourDoc" && language == $sourceLanguage].tourType,\n  "cognitiveLevels": *[_type == "tourDoc" && language == $sourceLanguage].cognitiveLevel\n}': TOUR_FILTER_VALUES_QUERY_RESULT;
       "\n  *[_id in $ids]{\n    _id,\n    _type,\n    _rev,\n    name,\n    title,\n    description,\n    content\n  }\n": EXPORT_DOCUMENTS_QUERY_RESULT;
     };
   }

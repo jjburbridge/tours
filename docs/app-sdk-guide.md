@@ -14,31 +14,31 @@ Every example is taken from the code in `tms/src/`, so you can open the file nex
 
 These estimates are for one developer who is comfortable with React and TypeScript but new to the App SDK. They assume the content schema already exists in a Studio, and that the developer can use this app as a reference. Someone who has built an App SDK app before can expect roughly half the time.
 
-| Step | Estimate | What takes the time |
-| --- | --- | --- |
-| Setting up: scaffold, resources, TypeGen, `SanityApp` | 1 to 2 hours | Extracting the schema and getting the first typed result |
-| 1. Fetching documents with `useDocuments`, Suspense and "load more" | 2 to 3 hours | Getting Suspense boundaries and fallbacks right |
-| 2. Filters and procedure search | 3 to 4 hours | Writing one GROQ filter with optional params, and testing it against real data |
-| 3. Row preview with `useDocumentProjection` | 1 to 2 hours | Little; projections are the simplest part |
-| 3. Hover card | 2 to 4 hours | Working around Tooltip's ref handling and its hidden pre-rendering |
-| 3. Tour document tree projection | 2 to 4 hours | Flattening several levels of references in GROQ, and handling broken ones |
-| 4. Selection model, checkboxes and every level of "select all", with tests | 4 to 8 hours | Partly-selected states, and documents shared between tours |
-| 5. Export button with `useClient`, toasts, download and zip | 2 to 3 hours | Little; it's a standard async click handler |
-| 5. XLIFF builder with tests | 1 to 1.5 days | Agreeing the format with the translation vendor, splitting Portable Text into units, XML escaping, and validating against the XLIFF schema |
-| Testing in the Dashboard, polish and code review | 0.5 to 1 day | Trying real tours end to end and fixing layout details |
-| Deploying with `npm run deploy` | Under 1 hour | Plus any time for internal approval |
-| **Total** | **4 to 6 working days** | |
+| Step                                                                       | Estimate                | What takes the time                                                                                                                        |
+| -------------------------------------------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Setting up: scaffold, resources, TypeGen, `SanityApp`                      | 1 to 2 hours            | Extracting the schema and getting the first typed result                                                                                   |
+| 1. Fetching documents with `useDocuments`, Suspense and "load more"        | 2 to 3 hours            | Getting Suspense boundaries and fallbacks right                                                                                            |
+| 2. Filters and procedure search                                            | 3 to 4 hours            | Writing one GROQ filter with optional params, and testing it against real data                                                             |
+| 3. Row preview with `useDocumentProjection`                                | 1 to 2 hours            | Little; projections are the simplest part                                                                                                  |
+| 3. Hover card                                                              | 2 to 4 hours            | Working around Tooltip's ref handling and its hidden pre-rendering                                                                         |
+| 3. Tour document tree projection                                           | 2 to 4 hours            | Flattening several levels of references in GROQ, and handling broken ones                                                                  |
+| 4. Selection model, checkboxes and every level of "select all", with tests | 4 to 8 hours            | Partly-selected states, and documents shared between tours                                                                                 |
+| 5. Export button with `useClient`, toasts, download and zip                | 2 to 3 hours            | Little; it's a standard async click handler                                                                                                |
+| 5. XLIFF builder with tests                                                | 1 to 1.5 days           | Agreeing the format with the translation vendor, splitting Portable Text into units, XML escaping, and validating against the XLIFF schema |
+| Testing in the Dashboard, polish and code review                           | 0.5 to 1 day            | Trying real tours end to end and fixing layout details                                                                                     |
+| Deploying with `npm run deploy`                                            | Under 1 hour            | Plus any time for internal approval                                                                                                        |
+| **Total**                                                                  | **4 to 6 working days** |                                                                                                                                            |
 
 ### What isn't built yet
 
 This app only exports. A complete translation workflow usually needs these as well:
 
-| Addition | Estimate | Notes |
-| --- | --- | --- |
-| Importing translated XLIFF back into Sanity | 2 to 4 days | Reading files, creating or updating the translated documents, and linking them to the original. The paths and revisions in the export are there to make this possible. |
-| Sending files to the translation system through its API, instead of downloading | 3 to 5 days | Depends heavily on the vendor's API and how it reports progress |
-| Tracking status: what was sent, when, and whether the source changed since | 2 to 3 days | Usually stored as Sanity documents, so editors can see it in the Studio too |
-| Moving this app into the Studio as a tool | 0.5 to 1 day | See [Running it as a Studio tool instead](#running-it-as-a-studio-tool-instead). Mostly moving files and removing app-only setup. |
+| Addition                                                                        | Estimate     | Notes                                                                                                                                                                  |
+| ------------------------------------------------------------------------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Importing translated XLIFF back into Sanity                                     | 2 to 4 days  | Reading files, creating or updating the translated documents, and linking them to the original. The paths and revisions in the export are there to make this possible. |
+| Sending files to the translation system through its API, instead of downloading | 3 to 5 days  | Depends heavily on the vendor's API and how it reports progress                                                                                                        |
+| Tracking status: what was sent, when, and whether the source changed since      | 2 to 3 days  | Usually stored as Sanity documents, so editors can see it in the Studio too                                                                                            |
+| Moving this app into the Studio as a tool                                       | 0.5 to 1 day | See [Running it as a Studio tool instead](#running-it-as-a-studio-tool-instead). Mostly moving files and removing app-only setup.                                      |
 
 These are planning estimates, not commitments. The biggest unknown is the translation vendor: their XLIFF requirements and API can easily add or remove days.
 
@@ -48,12 +48,12 @@ The App SDK (`@sanity/sdk-react`) is a set of React hooks for reading and writin
 
 Apps run inside the Sanity Dashboard, both locally and once deployed. Users sign in through the Dashboard, so the app never handles tokens.
 
-| Package | Used for |
-| --- | --- |
+| Package             | Used for                                                              |
+| ------------------- | --------------------------------------------------------------------- |
 | `@sanity/sdk-react` | Hooks such as `useDocuments`, `useDocumentProjection` and `useClient` |
-| `@sanity/ui` | Layout and form components (`Card`, `Stack`, `Checkbox`, `Tooltip`) |
-| `groq` | `defineQuery`, which marks queries for TypeGen |
-| `fflate` | Zipping several export files into one download |
+| `@sanity/ui`        | Layout and form components (`Card`, `Stack`, `Checkbox`, `Tooltip`)   |
+| `groq`              | `defineQuery`, which marks queries for TypeGen                        |
+| `fflate`            | Zipping several export files into one download                        |
 
 ## Setting up
 
@@ -72,16 +72,18 @@ The Sanity CLI loads `.env`, `.env.local` and mode-specific files such as `.env.
 `src/resources.ts` reads them once and names every dataset the app reads. The same object is passed to `SanityApp` and spread into every hook, so the project and dataset are never repeated:
 
 ```ts
-const projectId = process.env.SANITY_APP_PROJECT_ID
-const dataset = process.env.SANITY_APP_DATASET
+const projectId = process.env.SANITY_APP_PROJECT_ID;
+const dataset = process.env.SANITY_APP_DATASET;
 
 if (!projectId || !dataset) {
-  throw new Error('Set SANITY_APP_PROJECT_ID and SANITY_APP_DATASET. Copy .env.example to .env.local and fill it in.')
+  throw new Error(
+    "Set SANITY_APP_PROJECT_ID and SANITY_APP_DATASET. Copy .env.example to .env.local and fill it in.",
+  );
 }
 
 export const resources = {
-  production: {projectId, dataset},
-} as const satisfies Record<string, DocumentResource>
+  production: { projectId, dataset },
+} as const satisfies Record<string, DocumentResource>;
 ```
 
 Some details:
@@ -89,7 +91,7 @@ Some details:
 - **Read each variable by its full name.** Vite replaces `process.env.SANITY_APP_PROJECT_ID` with its value at build time. A dynamic lookup such as `process.env[name]` isn't replaced, and would be undefined in the browser.
 - **Types:** `src/env.d.ts` declares just these three variables, rather than adding Node's types to browser code.
 - **TypeGen still works.** The IDs are typed as plain strings rather than literals, and the SDK then matches results against every dataset registered in the generated types. With one dataset, that's exact. If the app ever reads two datasets with different schemas, give each its own entry in `resources` so their types stay separate.
-- **`sanity.cli.ts`** reads `SANITY_APP_ORGANIZATION_ID` for `defineApplication`, and spreads `resources.production` into the TypeGen config.
+- `sanity.cli.ts` reads `SANITY_APP_ORGANIZATION_ID` for `defineApplication`, and spreads `resources.production` into the TypeGen config.
 - **Missing variables:** both files print a clear message before failing, because the CLI otherwise only reports "CLI config cannot be loaded".
 
 ### Wrap the app in `SanityApp`
@@ -133,13 +135,13 @@ Data hooks suspend while their first result loads. Every component that fetches 
 `useDocuments` returns handles for every document that matches. It's in `src/components/TourList.tsx`.
 
 ```tsx
-const {data, count, hasMore, loadMore, isPending} = useDocuments({
+const { data, count, hasMore, loadMore, isPending } = useDocuments({
   ...resources.production,
-  documentType: 'tourDoc',
-  perspective: 'published',
-  orderings: [{field: 'name', direction: 'asc'}],
+  documentType: "tourDoc",
+  perspective: "published",
+  orderings: [{ field: "name", direction: "asc" }],
   batchSize: 30,
-})
+});
 ```
 
 - `data` is an array of handles for the current batch.
@@ -151,11 +153,17 @@ const {data, count, hasMore, loadMore, isPending} = useDocuments({
 Render each handle in its own Suspense boundary, keyed by `documentId`. Never key by array index: real-time updates reorder lists, and index keys attach the wrong state to the wrong row.
 
 ```tsx
-{data.map((handle) => (
-  <Suspense key={handle.documentId} fallback={<TourListItemFallback />}>
-    <TourListItem handle={handle} chosen={chosenTourIds.includes(handle.documentId)} onToggle={onToggle} />
-  </Suspense>
-))}
+{
+  data.map((handle) => (
+    <Suspense key={handle.documentId} fallback={<TourListItemFallback />}>
+      <TourListItem
+        handle={handle}
+        chosen={chosenTourIds.includes(handle.documentId)}
+        onToggle={onToggle}
+      />
+    </Suspense>
+  ));
+}
 ```
 
 ## 2. Filtering documents
@@ -168,25 +176,25 @@ export const TOUR_FILTER = `
   && ($tourType == "" || tourType == $tourType)
   && ($cognitiveLevel == "" || cognitiveLevel == $cognitiveLevel)
   && ($procedure == "" || procedure[0]->name match $procedure)
-`
+`;
 ```
 
 The filter is written once and never changes. Only the params change as the user picks options:
 
 ```tsx
-const procedure = filters.procedure.trim()
+const procedure = filters.procedure.trim();
 
 useDocuments({
   ...resources.production,
-  documentType: 'tourDoc',
+  documentType: "tourDoc",
   filter: TOUR_FILTER,
   params: {
-    sourceLanguage: 'en',
+    sourceLanguage: "en",
     tourType: filters.tourType,
     cognitiveLevel: filters.cognitiveLevel,
-    procedure: procedure ? `${procedure}*` : '',
+    procedure: procedure ? `${procedure}*` : "",
   },
-})
+});
 ```
 
 Some details worth copying:
@@ -197,6 +205,32 @@ Some details worth copying:
 - **Searching through a reference:** `procedure[0]->name` follows the reference to the procedure, so the user can search tours by the name of the procedure they point to.
 - **Translated copies:** translations of a tour are separate documents that point at the same procedure. `language == $sourceLanguage` keeps the list to the English originals.
 - **Free-text search:** `useDocuments` also has a `search` option for general text search across a document. The app uses a filter instead because it searches one specific referenced field.
+
+### Filter options come from the content
+
+The Type and Cognitive level dropdowns list the values that English tours actually use, with a count for each, rather than a hard-coded list. A new value in the schema then shows up as soon as a tour uses it, and options that no tour uses never appear. One query collects every value:
+
+```ts
+export const TOUR_FILTER_VALUES_QUERY = defineQuery(`{
+  "tourTypes": *[_type == "tourDoc" && language == $sourceLanguage].tourType,
+  "cognitiveLevels": *[_type == "tourDoc" && language == $sourceLanguage].cognitiveLevel
+}`);
+```
+
+`useQuery` is the right hook here. The result is a summary across many documents, not fields of one document, so there's no handle to project from.
+
+```tsx
+const {data} = useQuery({
+  ...resources.production,
+  perspective: 'published',
+  query: TOUR_FILTER_VALUES_QUERY,
+  params: {sourceLanguage: 'en'},
+})
+
+<FilterSelect label="Type" options={facetOptions(data.tourTypes)} ... />
+```
+
+`facetOptions` in `src/facets.ts` is a plain, tested function. It counts each distinct value, skips empty ones (tours where the field hasn't been filled in yet), and sorts the options by label. `formatValue` turns the stored value into a label, so `dayOfProcedure` reads "Day of procedure". The same function labels the badges in the list and hover card. The dropdowns sit in their own Suspense boundary, so the search box works straight away while the options load.
 
 The filter controls are plain Sanity UI `Select` and `TextInput` components (`src/components/TourFilters.tsx`) that update a `filters` object in state. The dashboard passes the list a deferred copy:
 
@@ -209,6 +243,135 @@ const deferredFilters = useDeferredValue(filters)
 
 `useDeferredValue` keeps typing responsive. React updates the input immediately and refetches the list in the background, rather than suspending the whole panel on every keystroke.
 
+### Adding another filter
+
+Every dropdown filter is made of the same parts, in four files. This walk-through adds a **Room** filter that shows only tours visiting a chosen room, such as "Radiology reception". Rooms already exist in the content, so it needs no schema change.
+
+| Step | File                             | What you add                                                                      |
+| ---- | -------------------------------- | --------------------------------------------------------------------------------- |
+| 1    | `src/components/TourFilters.tsx` | The new key in `Filters` and `EMPTY_FILTERS`                                      |
+| 2    | `src/queries.ts`                 | A condition in `TOUR_FILTER`, and the option values in `TOUR_FILTER_VALUES_QUERY` |
+| 3    | `src/components/TourList.tsx`    | The new param                                                                     |
+| 4    | `src/components/TourFilters.tsx` | The dropdown, and its disabled placeholder                                        |
+
+Then run `npm run typegen`, so the new part of the query is typed.
+
+#### 1. Add the filter to the state
+
+```ts
+export interface Filters {
+  tourType: string;
+  cognitiveLevel: string;
+  room: string;
+  procedure: string;
+}
+
+export const EMPTY_FILTERS: Filters = {
+  tourType: "",
+  cognitiveLevel: "",
+  room: "",
+  procedure: "",
+};
+```
+
+An empty string means "All". Use it rather than `undefined`, because every param named in the filter must be sent to the query, even when the filter is off.
+
+#### 2. Add the condition and collect the options
+
+Add one line to `TOUR_FILTER`, following the same "off when empty" pattern as the others:
+
+```ts
+export const TOUR_FILTER = `
+  language == $sourceLanguage
+  && ($tourType == "" || tourType == $tourType)
+  && ($cognitiveLevel == "" || cognitiveLevel == $cognitiveLevel)
+  && ($room == "" || $room in rooms[]->name)
+  && ($procedure == "" || procedure[0]->name match text::query($procedure))
+`;
+```
+
+Use the comparison that fits the field:
+
+| The field is                                     | Condition                                                            |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| A single value, such as `tourType`               | `tourType == $tourType`                                              |
+| A list, or a list of references, such as `rooms` | `$room in rooms[]->name`                                             |
+| Free text you search inside                      | `name match $search`, with `*` added to the term for prefix matching |
+| A single reference                               | `procedure[0]->name == $procedure`                                   |
+
+Then add the values to `TOUR_FILTER_VALUES_QUERY`. `rooms[]->name` across all tours gives one flat list of room names, with a name repeated once for every tour that visits it, which is what `facetOptions` needs to count them:
+
+```ts
+export const TOUR_FILTER_VALUES_QUERY = defineQuery(`{
+  "tourTypes": *[_type == "tourDoc" && language == $sourceLanguage].tourType,
+  "cognitiveLevels": *[_type == "tourDoc" && language == $sourceLanguage].cognitiveLevel,
+  "rooms": *[_type == "tourDoc" && language == $sourceLanguage].rooms[]->name
+}`);
+```
+
+#### 3. Send the param
+
+In `TourList`, add the new value to `params`:
+
+```ts
+params: {
+  sourceLanguage: SOURCE_LANGUAGE.id,
+  tourType: filters.tourType,
+  cognitiveLevel: filters.cognitiveLevel,
+  room: filters.room,
+  procedure: procedure ? `${procedure}*` : '',
+},
+```
+
+If you forget this step, the list shows an error rather than ignoring the filter, because `$room` would be undefined.
+
+#### 4. Show the dropdown
+
+In `FilterSelects`, add a `FilterSelect` next to the others:
+
+```tsx
+<FilterSelect
+  label="Room"
+  value={filters.room}
+  options={facetOptions(data.rooms, (name) => name)}
+  onChange={(room) => onChange({ ...filters, room })}
+/>
+```
+
+Add a matching disabled `<FilterSelect label="Room" value="" options={[]} disabled />` to `FilterSelectsFallback`, so the panel doesn't jump when the options arrive.
+
+Room names are already readable, and `formatValue` would lower-case them ("MRI suite" would become "Mri suite"). So `facetOptions` needs to accept a label function, with `formatValue` as the default for stored values like `dayOfProcedure`:
+
+```ts
+export function facetOptions(
+  values: readonly (string | null)[],
+  label: (value: string) => string = formatValue,
+): FacetOption[] {
+  // ...count as before, then:
+  return [...counts]
+    .map(([value, count]) => ({ value, title: label(value), count }))
+    .sort((a, b) => a.title.localeCompare(b.title));
+}
+```
+
+Add a test for the new argument to `src/facets.test.ts`.
+
+#### Check it works
+
+1. Run `npm run typegen`, then `npx tsc --noEmit` and `npm test`.
+2. Try the condition against real data from `studio/` before opening the app. For example, this should return the number of tours that visit that room:
+   ```sh
+    npx sanity documents query 'count(*[_type == "tourDoc" && language == "en" && "Radiology reception" in rooms[]->name])'
+   ```
+3. In the app, choose a room, check the count above the list matches the number in the dropdown, then set it back to "All".
+
+#### Variations
+
+- **A filter for a new field.** Add the field to the tour schema in `studio/` first, with an `options.list` of values. Then extract the schema into this app with `npx sanity schema extract --path ../tms/schema.production.json` (run in `studio/`), and follow the steps above. Until tours use the new field, its dropdown is empty apart from "All".
+- **Filtering by ID instead of name.** Names are easy to read, but two rooms with the same name would be merged into one option. To keep them apart, collect `rooms[]._ref` as the values, look up each room's name for the label, and filter with `$room in rooms[]._ref`.
+- **Counts that follow the other filters.** The counts are across all English tours. To make them reflect the other dropdowns, for example "how many simplified tours visit each room", add the other filters' conditions and params to `TOUR_FILTER_VALUES_QUERY`.
+- **Free-text filters** use a `TextInput` instead of a `FilterSelect` and need no options query, like the procedure search.
+
 ## 3. Showing a preview
 
 ### The row preview
@@ -217,32 +380,36 @@ Each row turns its handle into displayable fields with `useDocumentProjection` (
 
 ```ts
 export const TOUR_ROW_PROJECTION = defineProjection(
-  'tourDoc',
+  "tourDoc",
   `{
     name,
     tourType,
     cognitiveLevel,
     "procedureName": procedure[0]->name
   }`,
-)
+);
 ```
 
 ```tsx
-export function TourListItem({handle, chosen, onToggle}: TourListItemProps) {
-  const ref = useRef<HTMLLabelElement>(null)
-  const {data} = useDocumentProjection({
+export function TourListItem({ handle, chosen, onToggle }: TourListItemProps) {
+  const ref = useRef<HTMLLabelElement>(null);
+  const { data } = useDocumentProjection({
     ...handle,
-    perspective: 'published',
+    perspective: "published",
     ref,
     projection: TOUR_ROW_PROJECTION,
-  })
+  });
 
   return (
     <Card ref={ref} as="label" padding={3} radius={2} border>
-      <Text size={1} weight="medium">{data?.name ?? 'Untitled tour'}</Text>
-      <Text size={1} muted>{data?.procedureName ?? 'No procedure'}</Text>
+      <Text size={1} weight="medium">
+        {data?.name ?? "Untitled tour"}
+      </Text>
+      <Text size={1} muted>
+        {data?.procedureName ?? "No procedure"}
+      </Text>
     </Card>
-  )
+  );
 }
 ```
 
@@ -256,7 +423,7 @@ Hovering over a tour opens a card with its description, rooms and the languages 
 
 ```ts
 export const TOUR_DETAIL_PROJECTION = defineProjection(
-  'tourDoc',
+  "tourDoc",
   `{
     name,
     description,
@@ -264,14 +431,14 @@ export const TOUR_DETAIL_PROJECTION = defineProjection(
     "updatedAt": _updatedAt,
     "languages": *[_type == "translation.metadata" && references(^._id)][0].translations[].value->language
   }`,
-)
+);
 ```
 
 `^._id` refers to the tour being projected. The sub-query finds the translation record that links the tour to its translated copies, and lists their languages.
 
 The card sits in a Sanity UI `Tooltip`. Two things weren't obvious and are worth knowing:
 
-- **Tooltip replaces its child's `ref`.** The row card already has a ref for lazy loading, so the Tooltip wraps a plain `div` around it instead.
+- **Tooltip replaces its child's** `ref`**.** The row card already has a ref for lazy loading, so the Tooltip wraps a plain `div` around it instead.
 - **Tooltip renders its content in advance, hidden.** Putting the fetching component straight into `content` would load details for every row as soon as the list appeared. The row instead tracks whether it has ever been hovered or focused, and mounts the details only after that.
 
 ```tsx
@@ -303,7 +470,7 @@ When a tour is chosen, the main panel lists every document that belongs to it: t
 
 ```ts
 export const TOUR_TREE_PROJECTION = defineProjection(
-  'tourDoc',
+  "tourDoc",
   `{
     name,
     "documents": [
@@ -315,7 +482,7 @@ export const TOUR_TREE_PROJECTION = defineProjection(
       ...rooms[]->story->objects[]->animations[]->{_id, _type, "label": title}
     ][defined(_id)]
   }`,
-)
+);
 ```
 
 `[defined(_id)]` drops broken references, such as a room with no story. The `_key == "en"` check reads room object titles stored in the older format of the per-field translation plugin. Documents can appear more than once (two rooms can share an object), so the component removes duplicates by `_id` before rendering.
@@ -353,15 +520,15 @@ documentsByLanguage(selection): Map<string, string[]>
 Every "select all" box is the same component (`src/components/GroupCheckbox.tsx`). It shows a tick when everything in its group is selected, and a dash when only some is. Clicking it selects everything, unless everything is already selected, in which case it clears the group.
 
 ```tsx
-export function GroupCheckbox({label, state, onChange}: GroupCheckboxProps) {
+export function GroupCheckbox({ label, state, onChange }: GroupCheckboxProps) {
   return (
     <Checkbox
       aria-label={label}
-      checked={state === 'all'}
-      indeterminate={state === 'some'}
-      onChange={() => onChange(state !== 'all')}
+      checked={state === "all"}
+      indeterminate={state === "some"}
+      onChange={() => onChange(state !== "all")}
     />
-  )
+  );
 }
 ```
 
@@ -369,12 +536,12 @@ export function GroupCheckbox({label, state, onChange}: GroupCheckboxProps) {
 
 The same two functions, `groupState` and `setSelection`, cover every level. The only difference between levels is which documents and languages are passed in:
 
-| Checkbox | Documents | Languages |
-| --- | --- | --- |
-| One cell | One document | One language |
-| Whole tour, one language | Every document in the tour | One language |
-| Whole tour, every language | Every document in the tour | All target languages |
-| One language, every tour (header) | Every document in every chosen tour | One language |
+| Checkbox                          | Documents                           | Languages            |
+| --------------------------------- | ----------------------------------- | -------------------- |
+| One cell                          | One document                        | One language         |
+| Whole tour, one language          | Every document in the tour          | One language         |
+| Whole tour, every language        | Every document in the tour          | All target languages |
+| One language, every tour (header) | Every document in every chosen tour | One language         |
 
 For example, the per-language box in a tour's header row:
 
@@ -390,8 +557,8 @@ The header boxes need the documents of every chosen tour, but each tour loads it
 
 ```tsx
 useEffect(() => {
-  onDocuments(handle.documentId, documentIds)
-}, [handle.documentId, documentIds, onDocuments])
+  onDocuments(handle.documentId, documentIds);
+}, [handle.documentId, documentIds, onDocuments]);
 ```
 
 Because the selection is keyed by document ID, a document shared by two tours, such as a procedure, is ticked in both places at once and exported only once. Removing a tour clears only the documents that no other chosen tour still shows.
@@ -401,13 +568,17 @@ Because the selection is keyed by document ID, a document shared by two tours, s
 The export happens when the user clicks a button, so it doesn't fit a hook that loads on render. `useClient` gives you an authenticated Sanity client to call yourself (`src/components/ExportButton.tsx`):
 
 ```tsx
-const client = useClient({...resources.production, apiVersion: '2026-12-01'})
+const client = useClient({ ...resources.production, apiVersion: "2026-12-01" });
 
 async function handleExport() {
-  const ids = [...new Set([...documentsByLanguage(selection).values()].flat())]
-  const documents = await client.fetch(EXPORT_DOCUMENTS_QUERY, {ids}, {perspective: 'published'})
-  const files = createExportFiles({documents, selection, date: new Date()})
-  downloadExportFiles(files, date)
+  const ids = [...new Set([...documentsByLanguage(selection).values()].flat())];
+  const documents = await client.fetch(
+    EXPORT_DOCUMENTS_QUERY,
+    { ids },
+    { perspective: "published" },
+  );
+  const files = createExportFiles({ documents, selection, date: new Date() });
+  downloadExportFiles(files, date);
 }
 ```
 
@@ -416,7 +587,7 @@ The query is wrapped in `defineQuery`, so TypeGen types the result and `document
 ```ts
 export const EXPORT_DOCUMENTS_QUERY = defineQuery(`
   *[_id in $ids]{_id, _type, _rev, name, title, description, content}
-`)
+`);
 ```
 
 The button also:
@@ -445,8 +616,8 @@ Each document in a file looks like this:
     <trans-unit id="title" sanity:kind="string">
       <source>Using the check-in kiosk</source>
     </trans-unit>
-    <group id="content[_key==&quot;b1&quot;]" restype="x-sanity-block">
-      <trans-unit id="content[_key==&quot;b1&quot;].children[_key==&quot;s1&quot;].text" sanity:kind="portableText">
+    <group id="content[_key=="b1"]" restype="x-sanity-block">
+      <trans-unit id="content[_key=="b1"].children[_key=="s1"].text" sanity:kind="portableText">
         <source>Tap the screen, scan your appointment letter or enter your date of birth, then take a seat.</source>
       </trans-unit>
     </group>
@@ -470,22 +641,22 @@ The Studio also already provides Sanity UI's theme and toasts, and both use Sani
 
 ### Choosing between the two
 
-| | Standalone Dashboard app (current) | Studio tool |
-| --- | --- | --- |
-| Where people find it | The Sanity Dashboard, next to the Studio | The Studio's top navigation |
-| Who can use it | Anyone in the organization you give access to | Anyone who can open the Studio |
-| Project and dataset | Set by env vars, and can read several projects | Follows the Studio workspace the user is in |
-| Deploying | `npm run deploy` in `tms/`, on its own schedule | Ships with every Studio deploy |
-| Linking to documents | Dashboard hooks such as `useNavigateToStudioDocument` | Studio links, such as opening a document in the editor directly |
-| Studio context | Not available | Studio hooks, such as the current user, the schema and the perspective picker |
-| Best when | The tool serves people who don't edit content, such as a localization team | The tool is part of editors' everyday work |
+|                      | Standalone Dashboard app (current)                                         | Studio tool                                                                   |
+| -------------------- | -------------------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| Where people find it | The Sanity Dashboard, next to the Studio                                   | The Studio's top navigation                                                   |
+| Who can use it       | Anyone in the organization you give access to                              | Anyone who can open the Studio                                                |
+| Project and dataset  | Set by env vars, and can read several projects                             | Follows the Studio workspace the user is in                                   |
+| Deploying            | `npm run deploy` in `tms/`, on its own schedule                            | Ships with every Studio deploy                                                |
+| Linking to documents | Dashboard hooks such as `useNavigateToStudioDocument`                      | Studio links, such as opening a document in the editor directly               |
+| Studio context       | Not available                                                              | Studio hooks, such as the current user, the schema and the perspective picker |
+| Best when            | The tool serves people who don't edit content, such as a localization team | The tool is part of editors' everyday work                                    |
 
 ### What changes
 
 Taking this app as the starting point:
 
-1. **Drop `SanityApp` and the `SanityUI` wrapper.** The Studio provides both. `App.tsx`, `SanityUI.tsx` and `sanity.cli.ts` from `tms/` aren't needed.
-2. **Stop spreading `resources.production` into hooks.** Hooks default to the workspace's project and dataset, so `useDocuments({documentType: 'tourDoc', ...})` is enough. `resources.ts` and the `SANITY_APP_*` variables go away; the Studio's own `SANITY_STUDIO_*` variables already decide the project and dataset.
+1. **Drop** `SanityApp` **and the** `SanityUI` **wrapper.** The Studio provides both. `App.tsx`, `SanityUI.tsx` and `sanity.cli.ts` from `tms/` aren't needed.
+2. **Stop spreading** `resources.production` **into hooks.** Hooks default to the workspace's project and dataset, so `useDocuments({documentType: 'tourDoc', ...})` is enough. `resources.ts` and the `SANITY_APP_`_ variables go away; the Studio's own `SANITY*STUDIO*_` variables already decide the project and dataset.
 3. **Size the layout to the tool area.** A tool fills the space below the Studio's navigation bar, so use `height="fill"` on the outer `Flex` instead of `minHeight: '100vh'`.
 4. **Keep the plain modules as they are.** `xliff/`, `selection.ts`, `export.ts` and `config.ts` have no React or app dependencies, so they move over unchanged with their tests.
 5. **Add the dependencies to the Studio.** `npm install @sanity/sdk-react groq fflate` in `studio/`. Keep `@sanity/sdk-react` on the same version the `sanity` package uses (3.19 here), so the tool and the Studio share one SDK instance rather than bundling two.
@@ -513,26 +684,26 @@ A tool is an object with a `name` (used in the URL), a `title`, an `icon` and a 
 
 ```ts
 // studio/plugins/translation-export/index.ts
-import {TranslateIcon} from '@sanity/icons/Translate'
-import {definePlugin} from 'sanity'
-import {TranslationTool} from './TranslationTool'
+import { TranslateIcon } from "@sanity/icons/Translate";
+import { definePlugin } from "sanity";
+import { TranslationTool } from "./TranslationTool";
 
 export const translationExport = definePlugin({
-  name: 'translation-export',
+  name: "translation-export",
   tools: [
     {
-      name: 'translations',
-      title: 'Translations',
+      name: "translations",
+      title: "Translations",
       icon: TranslateIcon,
       component: TranslationTool,
     },
   ],
-})
+});
 ```
 
 ```ts
 // studio/sanity.config.ts
-import {translationExport} from './plugins/translation-export'
+import { translationExport } from "./plugins/translation-export";
 
 export default defineConfig({
   // ...
@@ -542,7 +713,7 @@ export default defineConfig({
     translationExport(),
     // ...
   ],
-})
+});
 ```
 
 The tool then appears at `/translations` in the Studio.
@@ -551,9 +722,9 @@ The tool's root component is the dashboard with a Suspense boundary, since there
 
 ```tsx
 // studio/plugins/translation-export/TranslationTool.tsx
-import {Flex, Spinner} from '@sanity/ui'
-import {Suspense} from 'react'
-import {TranslationDashboard} from './components/TranslationDashboard'
+import { Flex, Spinner } from "@sanity/ui";
+import { Suspense } from "react";
+import { TranslationDashboard } from "./components/TranslationDashboard";
 
 export function TranslationTool() {
   return (
@@ -566,7 +737,7 @@ export function TranslationTool() {
     >
       <TranslationDashboard />
     </Suspense>
-  )
+  );
 }
 ```
 
@@ -576,21 +747,21 @@ export function TranslationTool() {
 
 ```ts
 const translationTool = {
-  name: 'translations',
-  title: 'Translations',
+  name: "translations",
+  title: "Translations",
   icon: TranslateIcon,
   component: TranslationTool,
-}
+};
 
 export const translationExport = definePlugin({
-  name: 'translation-export',
-  tools: (previous, {currentUser}) => {
+  name: "translation-export",
+  tools: (previous, { currentUser }) => {
     const allowed = currentUser?.roles.some((role) =>
-      ['administrator', 'translator'].includes(role.name),
-    )
-    return allowed ? [...previous, translationTool] : previous
+      ["administrator", "translator"].includes(role.name),
+    );
+    return allowed ? [...previous, translationTool] : previous;
   },
-})
+});
 ```
 
 This only hides the tool. What people can read is still decided by their roles in the project.
@@ -602,11 +773,11 @@ These are optional improvements that only make sense inside the Studio:
 - **Open a document from the matrix.** `IntentLink` from `sanity/router` links straight to the document in the editor, which is handy for checking text before sending it:
 
   ```tsx
-  import {IntentLink} from 'sanity/router'
+  import { IntentLink } from "sanity/router";
 
-  <IntentLink intent="edit" params={{id: document._id, type: document._type}}>
+  <IntentLink intent="edit" params={{ id: document._id, type: document._type }}>
     {document.label}
-  </IntentLink>
+  </IntentLink>;
   ```
 
 - **Follow the Studio's perspective.** The Studio has a perspective picker for drafts, published content and releases. `usePerspective()` from `sanity` returns the selected one as `perspectiveStack`. That lets the export send content from an upcoming release instead of always using published content. Pass the same value to every hook and to the export query, so the matrix and the files always agree.
@@ -620,18 +791,18 @@ The same setup works from the Studio's `sanity.cli.ts`. Extract the schema in th
 ```ts
 // studio/sanity.cli.ts
 export default defineCliConfig({
-  api: {projectId: env.projectId, dataset: env.dataset},
+  api: { projectId: env.projectId, dataset: env.dataset },
   typegen: {
     resources: [
       {
         projectId: env.projectId,
         dataset: env.dataset,
-        schema: './schema.json',
-        generates: './plugins/translation-export/sanity.types.ts',
+        schema: "./schema.json",
+        generates: "./plugins/translation-export/sanity.types.ts",
       },
     ],
   },
-})
+});
 ```
 
 Run `npx sanity schema extract` and then `npx sanity typegen generate` in `studio/` after changing the schema or a query.
@@ -647,15 +818,15 @@ Run `npx sanity schema extract` and then `npx sanity typegen generate` in `studi
 
 ### Which hook to use
 
-| You want to | Use |
-| --- | --- |
-| List documents, with filters and infinite loading | `useDocuments` |
-| List documents with numbered pages | `usePaginatedDocuments` |
-| Show some fields of one document | `useDocumentProjection` |
-| Read and edit one document live | `useDocument` with `useEditDocument` |
-| Run a query that isn't about one document | `useQuery` (sparingly) |
-| Fetch or write on demand, such as on a button click | `useClient` |
-| Talk to the Dashboard (navigation, open in Studio) | Hooks from `@sanity/sdk-react/dashboard` |
+| You want to                                         | Use                                      |
+| --------------------------------------------------- | ---------------------------------------- |
+| List documents, with filters and infinite loading   | `useDocuments`                           |
+| List documents with numbered pages                  | `usePaginatedDocuments`                  |
+| Show some fields of one document                    | `useDocumentProjection`                  |
+| Read and edit one document live                     | `useDocument` with `useEditDocument`     |
+| Run a query that isn't about one document           | `useQuery` (sparingly)                   |
+| Fetch or write on demand, such as on a button click | `useClient`                              |
+| Talk to the Dashboard (navigation, open in Studio)  | Hooks from `@sanity/sdk-react/dashboard` |
 
 ### Rules of thumb
 
@@ -675,13 +846,13 @@ Run `npx sanity schema extract` and then `npx sanity typegen generate` in `studi
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Runs the app in the Dashboard at `http://localhost:3334/applications/tms` |
-| `npm run typegen` | Regenerates types after a schema, query or projection change |
-| `npm test` | Runs the unit tests for selection, XLIFF and export |
-| `npm run build` | Builds the app |
-| `npm run deploy` | Deploys the app to the organization's Dashboard |
+| Command           | What it does                                                              |
+| ----------------- | ------------------------------------------------------------------------- |
+| `npm run dev`     | Runs the app in the Dashboard at `http://localhost:3334/applications/tms` |
+| `npm run typegen` | Regenerates types after a schema, query or projection change              |
+| `npm test`        | Runs the unit tests for selection, XLIFF and export                       |
+| `npm run build`   | Builds the app                                                            |
+| `npm run deploy`  | Deploys the app to the organization's Dashboard                           |
 
 ## Further reading
 

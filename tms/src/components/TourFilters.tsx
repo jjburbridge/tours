@@ -1,6 +1,11 @@
 import {SearchIcon} from '@sanity/icons/Search'
+import {useQuery} from '@sanity/sdk-react'
 import {Select, Stack, Text, TextInput} from '@sanity/ui'
-import {COGNITIVE_LEVELS, TOUR_TYPES, type Option} from '../config'
+import {Suspense} from 'react'
+import {PERSPECTIVE, SOURCE_LANGUAGE} from '../config'
+import {facetOptions, type FacetOption} from '../facets'
+import {TOUR_FILTER_VALUES_QUERY} from '../queries'
+import {resources} from '../resources'
 
 export interface Filters {
   tourType: string
@@ -19,27 +24,68 @@ function FilterSelect({
   label,
   value,
   options,
+  disabled,
   onChange,
 }: {
   label: string
   value: string
-  options: Option[]
-  onChange: (value: string) => void
+  options: FacetOption[]
+  disabled?: boolean
+  onChange?: (value: string) => void
 }) {
   return (
     <Stack gap={2}>
       <Text size={1} weight="medium">
         {label}
       </Text>
-      <Select value={value} onChange={(event) => onChange(event.currentTarget.value)}>
+      <Select
+        value={value}
+        disabled={disabled}
+        onChange={(event) => onChange?.(event.currentTarget.value)}
+      >
         <option value="">All</option>
         {options.map((option) => (
           <option key={option.value} value={option.value}>
-            {option.title}
+            {option.title} ({option.count})
           </option>
         ))}
       </Select>
     </Stack>
+  )
+}
+
+function FilterSelectsFallback() {
+  return (
+    <>
+      <FilterSelect label="Type" value="" options={[]} disabled />
+      <FilterSelect label="Cognitive level" value="" options={[]} disabled />
+    </>
+  )
+}
+
+function FilterSelects({filters, onChange}: TourFiltersProps) {
+  const {data} = useQuery({
+    ...resources.production,
+    perspective: PERSPECTIVE,
+    query: TOUR_FILTER_VALUES_QUERY,
+    params: {sourceLanguage: SOURCE_LANGUAGE.id},
+  })
+
+  return (
+    <>
+      <FilterSelect
+        label="Type"
+        value={filters.tourType}
+        options={facetOptions(data.tourTypes)}
+        onChange={(tourType) => onChange({...filters, tourType})}
+      />
+      <FilterSelect
+        label="Cognitive level"
+        value={filters.cognitiveLevel}
+        options={facetOptions(data.cognitiveLevels)}
+        onChange={(cognitiveLevel) => onChange({...filters, cognitiveLevel})}
+      />
+    </>
   )
 }
 
@@ -57,18 +103,9 @@ export function TourFilters({filters, onChange}: TourFiltersProps) {
           onChange={(event) => onChange({...filters, procedure: event.currentTarget.value})}
         />
       </Stack>
-      <FilterSelect
-        label="Type"
-        value={filters.tourType}
-        options={TOUR_TYPES}
-        onChange={(tourType) => onChange({...filters, tourType})}
-      />
-      <FilterSelect
-        label="Cognitive level"
-        value={filters.cognitiveLevel}
-        options={COGNITIVE_LEVELS}
-        onChange={(cognitiveLevel) => onChange({...filters, cognitiveLevel})}
-      />
+      <Suspense fallback={<FilterSelectsFallback />}>
+        <FilterSelects filters={filters} onChange={onChange} />
+      </Suspense>
     </Stack>
   )
 }
